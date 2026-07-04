@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "electron-lib",
+  "version": "${version}",
+  "name": "Electron Lib",
+  "description": "A common library used by HxN's mods",
+  "authors": [],
+  "contact": {
+    "homepage": "https://modrinth.com/project/electron-lib",
+    "sources": "https://github.com/HxN-Games/Electron-Lib"
+  },
+  "license": "MIT",
+  "icon": "assets/electron-lib/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "com.hxngames.electron.client.ElectronLibDataGenerator"
+    ],
+    "client": [
+      "com.hxngames.electron.client.ElectronLibClient"
+    ],
+    "main": [
+      "com.hxngames.electron.ElectronLib"
+    ]
+  },
+  "mixins": [
+    "electron-lib.mixins.json",
+    {
+      "config": "electron-lib.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
